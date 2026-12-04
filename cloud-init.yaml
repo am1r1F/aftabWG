@@ -1,0 +1,23 @@
+#cloud-config
+# AFTAB on a new server: paste this into your cloud provider's "user data" (cloud-init) box when you
+# create the server. A few minutes after the server starts, the panel's address, username and password
+# are in /root/aftab.json (readable by root only):
+#
+#   ssh root@SERVER cat /root/aftab.json
+#
+# Every AFTAB_* option of the installer works here (README.md → Install → Options); a few are shown.
+runcmd:
+  - - bash
+    - -c
+    - |
+      # AFTAB_ACCEPT_EULA=1 accepts the licence (EULA.md in the public repository): read it first.
+      export AFTAB_ACCEPT_EULA=1 AFTAB_YES=1 AFTAB_SSL=none AFTAB_RESULT=/root/aftab.json
+      # export AFTAB_USERNAME=admin AFTAB_PASSWORD='choose-a-long-password'
+      # export AFTAB_DOMAIN=vpn.example.com          # HTTPS with a Let's Encrypt certificate (instead of AFTAB_SSL=none)
+      # export AFTAB_BRAND="Example VPN"
+      # export AFTAB_SMALL=1   # skip Tor, AmneziaWG and pinned components (aftab extras install later)
+      umask 077
+      curl -fsSL https://raw.githubusercontent.com/am1r1F/aftabWG/main/install.sh -o /root/aftab-install.sh
+      : > /var/log/aftab-install.log
+      umask 022
+      bash /root/aftab-install.sh >> /var/log/aftab-install.log 2>&1
