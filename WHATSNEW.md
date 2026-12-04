@@ -1,16 +1,6 @@
 # What's new in AFTAB
 
-## 1.0.2 — 2026-12-04
-
-- SOCKS5 exits come up reliably on a normal (root) install as well as when the panel runs unprivileged
-
-## 1.0.1 — 2026-12-03
-
-- SOCKS5, Tor and Psiphon exits stay up when the panel runs as its unprivileged user
-- AmneziaWG tools still install if Amnezia's package archive is unreachable
-- Manual search and a few release checks are steadier
-
-## 1.0.0 — 2026-12-03
+## 1.0.0 — 2026-12-04
 
 AFTAB is a panel for running your own VPN service on WireGuard and AmneziaWG, from one server to many. Add an inbound, give your users a link
 or a QR code, and the panel keeps their traffic, quotas and end dates in order.

@@ -30,8 +30,8 @@
 set -euo pipefail
 
 # The release keys this installer trusts (minisign public keys; written by build/release.sh).
-KEYS="@AFTAB_KEYS@"
-DEFAULT_REPO="@AFTAB_REPO@"  # the public repository (written by build/release.sh)
+KEYS="RWT0fwnnC815WqFPLphuHOGPA18DEdgV6fcJRXzMSYcCNSkBQK69kfg+"
+DEFAULT_REPO="am1r1F/aftabWG"  # the public repository (written by build/release.sh)
 REF="${1:-${AFTAB_VERSION:-latest}}"
 DATA=/etc/aftab
 BIN=/usr/local/bin/aftab
