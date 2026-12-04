@@ -15,7 +15,7 @@ WireGuard و AmneziaWG · سقف ترافیک و تاریخ پایان · کد Q
 [![Downloads](https://img.shields.io/github/downloads/am1r1F/aftabWG/total?color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Free to use](https://img.shields.io/badge/license-free%20to%20use-d9541e)](EULA.md)
 
-**[نصب](#install)** · **[امکانات](#features)** · **[تازه‌ها](WHATSNEW.fa.md)** · **[API](https://github.com/am1r1F/aftabWG/blob/manual/reference/api/index.html)** · **[English](README.md)**
+**[وب‌سایت](https://wg.aftabsoft.ltd/)** · **[راهنما](https://wg.aftabsoft.ltd/manual/)** · **[پشتیبانی](https://t.me/aftabWG)** · **[نصب](#install)** · **[امکانات](#features)** · **[تازه‌ها](WHATSNEW.fa.md)** · **[API](https://wg.aftabsoft.ltd/manual/reference/api/)** · **[English](README.md)**
 
 <br>
 
@@ -243,7 +243,7 @@ sudo AFTAB_SOURCE=/root/aftab-X.Y.Z-linux-amd64.tar.gz bash install.sh
 | **مسیریابی هوشمند**          | سایت‌های ایرانی از VPN عبور نمی‌کنند. قانون بر اساس کشور، فهرست دامنه یا پورت. خروجی‌ها با جایگزینی خودکار، Cloudflare WARP، SOCKS5، Tor، Psiphon، یا هر فایل `.conf` وایرگارد به‌عنوان خروجی. |
 | **مناسب مردم**               | فارسی و انگلیسی، راست‌به‌چپ، تقویم شمسی، تم تیره و روشن، طراحی‌شده برای گوشی.                                                                                                       |
 
-تازه‌های هر نسخه: [WHATSNEW.fa.md](WHATSNEW.fa.md). برای اسکریپت‌ها و ربات‌های خودتان: [صفحهٔ API در راهنمای AFTAB](https://github.com/am1r1F/aftabWG/blob/manual/reference/api/index.html).
+تازه‌های هر نسخه: [WHATSNEW.fa.md](WHATSNEW.fa.md). برای اسکریپت‌ها و ربات‌های خودتان: [صفحهٔ API در راهنمای AFTAB](https://wg.aftabsoft.ltd/manual/reference/api/).
 
 ---
 

@@ -13,7 +13,7 @@ WireGuard and AmneziaWG · traffic limits and end dates · QR codes and share li
 [![Downloads](https://img.shields.io/github/downloads/am1r1F/aftabWG/total?color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Free to use](https://img.shields.io/badge/license-free%20to%20use-d9541e)](EULA.md)
 
-**[Install](#install)** · **[What you get](#what-you-get)** · **[What's new](WHATSNEW.md)** · **[API](https://github.com/am1r1F/aftabWG/blob/manual/en/reference/api/index.html)** · **[فارسی](README.fa.md)**
+**[Website](https://wg.aftabsoft.ltd/)** · **[Manual](https://wg.aftabsoft.ltd/manual/en/)** · **[Support](https://t.me/aftabWG)** · **[Install](#install)** · **[What you get](#what-you-get)** · **[What's new](WHATSNEW.md)** · **[API](https://wg.aftabsoft.ltd/manual/en/reference/api/)** · **[فارسی](README.fa.md)**
 
 <br>
 
@@ -203,7 +203,7 @@ Or point `AFTAB_MIRROR` at an https:// mirror.
 | **Smart routing**            | Iranian sites skip the VPN. Rules by country, domain list or port. Exits with automatic failover, Cloudflare WARP, SOCKS5, Tor, Psiphon, or any WireGuard `.conf` as an exit. |
 | **Made for people**          | Persian and English, right to left, the Solar Hijri calendar, dark and light, designed for phones.                                                            |
 
-What's new in each version: [WHATSNEW.md](WHATSNEW.md). For your own scripts and bots: the [API page in the AFTAB manual](https://github.com/am1r1F/aftabWG/blob/manual/en/reference/api/index.html).
+What's new in each version: [WHATSNEW.md](WHATSNEW.md). For your own scripts and bots: the [API page in the AFTAB manual](https://wg.aftabsoft.ltd/manual/en/reference/api/).
 
 ---
 
