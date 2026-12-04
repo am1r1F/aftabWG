@@ -1,5 +1,9 @@
 # What's new in AFTAB
 
+## 1.0.3 — 2026-12-04
+
+Bug fixes and improvements.
+
 ## 1.0.0 — 2026-12-04
 
 AFTAB is a panel for running your own VPN service on WireGuard and AmneziaWG, from one server to many. Add an inbound, give your users a link
