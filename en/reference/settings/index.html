@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>All settings | AFTAB</title><script type="module" src="/manual/search-normalise.js"></script><link rel="shortcut icon" href="/manual/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.5"/><meta name="generator" content="Starlight v0.42.8"/><meta property="og:title" content="All settings"/><meta property="og:type" content="article"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every setting of the panel: its key, its label in the panel, its kind and default, which ones only the owner may change and which ones restart the web server."/><meta property="og:site_name" content="AFTAB"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every setting of the panel: its key, its label in the panel, its kind and default, which ones only the owner may change and which ones restart the web server."/><script>
+	(() => {
+		let choice = '';
+		try {
+			choice = localStorage.getItem('aftab.theme');
+		} catch {}
+		document.documentElement.dataset.themed = '';
+		document.documentElement.dataset.theme = choice === 'light' || choice === 'dark' ? choice : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	})();
+</script><link rel="stylesheet" href="/manual/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/manual/_astro/common.C082KmCA.css"><script type="module" src="/manual/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="aftab-brand"><a href="/manual/en" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/manual/_astro/sun.DQ1TmzLC.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">AFTAB</span></a></div><div class="aftab-find"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o">Search</span><kbd aria-hidden="true" class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/manual/_astro/Search.astro_astro_type_script_index_0_lang.CvF_KvUI.js"></script></div><script>
+  (() => {
+    const btn = document.querySelector('site-search button[data-open-modal]');
+    if (!btn) return;
+    const label = btn.getAttribute('aria-label') || '';
+    const mq = matchMedia('(min-width: 50rem)');
+    const sync = () => {
+      if (mq.matches) btn.removeAttribute('aria-label');
+      else if (label) btn.setAttribute('aria-label', label);
+    };
+    sync();
+    mq.addEventListener('change', sync);
+  })();
+</script></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><div class="aftab-nav"><sl-sidebar-state-persist data-hash="0npbrdo" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Start</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/start/path-one-server/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">I run one server</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/path-iran/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">I serve clients in Iran</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/path-selling/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">I sell to others</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/what-is-aftab/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">What AFTAB is</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/requirements/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Requirements</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/install/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Install</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/first-sign-in/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">First sign-in</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/start/https/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTPS</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Setup</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/setup/inbounds/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Inbounds</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/clients-and-plans/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Clients and plans</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/iran-bridges/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Iran bridges</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/exits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Exits</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/fleet-servers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Fleet servers</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/routing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Routing and split tunnel</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/setup/dns/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">DNS</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Selling</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/selling/telegram-shop/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">The Telegram shop</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/selling/resellers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Resellers</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/selling/announcements/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Announcements</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/selling/money-book/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Reports and the money book</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Upkeep</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/upkeep/backups/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Backups and restore</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/upkeep/updates/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Updates and rollback</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/upkeep/new-server/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Moving to a new server</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/upkeep/security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/upkeep/monitoring/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Monitoring and alerts</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Guides</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/guides/new-server/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Move to a new server</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/iran-bridge/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Put clients in Iran behind a bridge</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/tor-sites/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Send some sites through Tor or Psiphon</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/cannot-connect/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">A client cannot connect</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/locked-out/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Locked out of the panel</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/bad-update/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">An update went wrong</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/ip-blocked/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your server IP is blocked</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/behind-proxy/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Panel behind Cloudflare or your own proxy</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/guides/api-script/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Use the API from a script</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/reference/settings/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All settings</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/reference/cli/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Command line</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/reference/api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">API</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Help</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/manual/en/help/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Troubleshooting</span></a></li><li class="astro-rmhv4bp6"><a href="/manual/en/help/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">FAQ</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist></div><div class="aftab-foot"><div class="aftab-foot-row"><div class="aftab-theme" role="radiogroup" aria-label="Select theme"><label title="Device theme"><input type="radio" name="aftab-theme" value="system" aria-label="Device theme" checked autocomplete="off" class="sr-only"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></label><label title="Light theme"><input type="radio" name="aftab-theme" value="light" aria-label="Light theme" autocomplete="off" class="sr-only"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></label><label title="Dark theme"><input type="radio" name="aftab-theme" value="dark" aria-label="Dark theme" autocomplete="off" class="sr-only"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></label></div><script>
+	(() => {
+		const inputs = document.querySelectorAll('.aftab-theme input');
+		const dark = matchMedia('(prefers-color-scheme: dark)');
+		let choice = 'system';
+		try {
+			const stored = localStorage.getItem('aftab.theme');
+			if (stored === 'light' || stored === 'dark') choice = stored;
+		} catch {}
+		const apply = () => {
+			document.documentElement.dataset.theme = choice === 'system' ? (dark.matches ? 'dark' : 'light') : choice;
+			inputs.forEach((i) => (i.checked = i.value === choice));
+		};
+		inputs.forEach((i) =>
+			i.addEventListener('change', () => {
+				choice = i.value;
+				try {
+					localStorage.setItem('aftab.theme', choice);
+				} catch {}
+				apply();
+			}),
+		);
+		dark.addEventListener('change', apply);
+		apply();
+	})();
+</script><a class="aftab-lang" href="/manual/reference/settings/" lang="fa" hreflang="fa">فارسی</a></div><a href="https://github.com/am1r1F/aftabWG" rel="me"><svg aria-hidden="true" class=" astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</a><a href="https://github.com/am1r1F/aftabWG/discussions"><svg aria-hidden="true" class=" astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 2A10 10 0 0 0 2 12a9.9 9.9 0 0 0 2.3 6.3l-2 2a1 1 0 0 0-.3 1.1 1 1 0 0 0 1 .6h9a10 10 0 0 0 0-20m0 18H5.4l1-1a1 1 0 0 0 0-1.3A8 8 0 1 1 12 20"/></svg>Ask a question</a></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-to-read-the-list" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How to read the list</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-list" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The list</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/manual/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-to-read-the-list" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How to read the list</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-list" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The list</span></a></li></ul></nav></starlight-toc><script type="module" src="/manual/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">All settings</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><p>Every setting on the panel’s Settings page (AFTAB 1.0.3), with its key, its label in the panel and its default. Read one with <code dir="auto">aftab get KEY</code> and change it with <code dir="auto">aftab set KEY VALUE</code>. Secrets, such as the hash of the admin password, the signing keys and the Telegram bot token, are not in this list, and <code dir="auto">aftab get</code> and <code dir="auto">aftab set</code> refuse them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-to-read-the-list">How to read the list</h2><a class="sl-anchor-link" href="#how-to-read-the-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How to read the list”</span></a></div>
+<p>“Owner only”: only the owner’s account may change it, even an admin who has the Settings section. “Restarts”: changing it makes the panel start its web server again. “Kind” is one of <code dir="auto">string</code> (text), <code dir="auto">int</code> (a whole number) and <code dir="auto">bool</code> (<code dir="auto">true</code> or <code dir="auto">false</code>).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-list">The list</h2><a class="sl-anchor-link" href="#the-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The list”</span></a></div>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Key</th>
+<th>Label in the panel</th>
+<th>Kind</th>
+<th>Default</th>
+<th>Owner only</th>
+<th>Restarts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">brand_name</code></td>
+<td>Brand name</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">AFTAB</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">full_mode</code></td>
+<td>Selling and operator tools</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">web_listen</code></td>
+<td>Listen IP</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">web_port</code></td>
+<td>Panel port</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">2053</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">web_base_path</code></td>
+<td>Panel path</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">/</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">web_domain</code></td>
+<td>Panel domain</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">web_cert_file</code></td>
+<td>TLS certificate file</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">web_key_file</code></td>
+<td>TLS private key file</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">session_hours</code></td>
+<td>Session length (hours)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">168</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">admin_username</code></td>
+<td>Admin username</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">admin</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">public_host</code></td>
+<td>Public address</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_enabled</code></td>
+<td>Subscription service</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">status_page</code></td>
+<td>Public status page</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_listen</code></td>
+<td>Listen IP</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_port</code></td>
+<td>Subscription port</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">2096</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_path</code></td>
+<td>Subscription path</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">/sub/</code></td>
+<td>—</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_cert_file</code></td>
+<td>TLS certificate file</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_key_file</code></td>
+<td>TLS private key file</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_public_url</code></td>
+<td>Public subscription URL</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_title</code></td>
+<td>Page title (empty = brand name)</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_logo</code></td>
+<td>Logo</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">sub_support_url</code></td>
+<td>Support link</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">default_dns</code></td>
+<td>Default DNS</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">1.1.1.1, 8.8.8.8</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">default_mtu</code></td>
+<td>Default MTU</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">1232</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_bbr</code></td>
+<td>BBR congestion control</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_fastpath</code></td>
+<td>Software fast path (experimental)</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_conntrack</code></td>
+<td>Connection tracking tuning</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_rps</code></td>
+<td>Use all CPU cores for packets (RPS)</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">traffic_interval</code></td>
+<td>Traffic update interval (s)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">5</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_cake</code></td>
+<td>CAKE queue on the uplink</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">perf_cake_mbit</code></td>
+<td>Uplink speed (Mbit/s)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">0</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">house_expired_days</code></td>
+<td>Delete clients expired for (days)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">0</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">house_unused_days</code></td>
+<td>Disable clients unused for (days)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">0</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">shared_action</code></td>
+<td>One config on several devices at once</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">alert</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">guard_enabled</code></td>
+<td>Block repeated failed sign-ins</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">guard_attempts</code></td>
+<td>Failed attempts</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">5</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">guard_window</code></td>
+<td>Within (minutes)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">10</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">guard_ban</code></td>
+<td>Block for (minutes)</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">60</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">autobackup_enabled</code></td>
+<td>Daily backups</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">autobackup_keep</code></td>
+<td>Backups to keep</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">7</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">autobackup_hour</code></td>
+<td>Backup time</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">3</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">update_auto_download</code></td>
+<td>Download new updates automatically</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">update_channel</code></td>
+<td>Update channel</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">stable</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_enabled</code></td>
+<td>Telegram</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_chats</code></td>
+<td>Telegram chats</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_lang</code></td>
+<td>Telegram language</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">en</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_alerts</code></td>
+<td>Telegram alerts</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">bridges,security,system</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_backup</code></td>
+<td>Daily backup to Telegram</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">node_addresses</code></td>
+<td>Node panel addresses</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_bot</code></td>
+<td>Telegram commands</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_api</code></td>
+<td>Telegram API address</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">https://api.telegram.org</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">tg_clients</code></td>
+<td>Telegram alerts for clients</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">geo_sources</code></td>
+<td>Routing lists</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">geo_auto_hours</code></td>
+<td>Routing list interval</td>
+<td><code dir="auto">int</code></td>
+<td><code dir="auto">24</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">trusted_proxies</code></td>
+<td>Trusted proxies</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">""</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">privacy_hide_ips</code></td>
+<td>Hide clients’ IP addresses</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">require_2fa</code></td>
+<td>Require two-factor sign-in for admins and resellers</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">hsts</code></td>
+<td>Tell browsers to use HTTPS only (HSTS)</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">false</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">backup_encrypt</code></td>
+<td>Encrypt backups</td>
+<td><code dir="auto">bool</code></td>
+<td><code dir="auto">true</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">time_zone</code></td>
+<td>Time zone</td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">Asia/Tehran</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/manual/en/guides/api-script/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Use the API from a script</span></span></a><a href="/manual/en/reference/cli/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Command line</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
