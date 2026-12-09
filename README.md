@@ -6,14 +6,14 @@
 
 ### Your own VPN panel. One command to install, everything managed from your browser.
 
-WireGuard and AmneziaWG · traffic limits and end dates · QR codes and share links · built for Iran
+WireGuard and AmneziaWG · traffic limits and end dates · QR codes and share links · optional bridge in Iran
 
 [![Release](https://img.shields.io/github/v/release/am1r1F/aftabWG?label=release&color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Stars](https://img.shields.io/github/stars/am1r1F/aftabWG?color=d9541e)](https://github.com/am1r1F/aftabWG/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/am1r1F/aftabWG/total?color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Free to use](https://img.shields.io/badge/license-free%20to%20use-d9541e)](EULA.md)
 
-**[Website](https://wg.aftabsoft.ltd/)** · **[Manual](https://wg.aftabsoft.ltd/manual/en/)** · **[Support](https://t.me/aftabWG)** · **[Install](#install)** · **[What you get](#what-you-get)** · **[What's new](WHATSNEW.md)** · **[API](https://wg.aftabsoft.ltd/manual/en/reference/api/)** · **[فارسی](README.fa.md)**
+**[Manual](https://wg.aftabsoft.ltd/manual/en/)** · **[Support](https://t.me/aftabWG)** · **[Install](#install)** · **[What you get](#what-you-get)** · **[What's new](WHATSNEW.md)** · **[API](https://wg.aftabsoft.ltd/manual/en/reference/api/)** · **[فارسی](README.fa.md)**
 
 <br>
 
@@ -146,7 +146,7 @@ Put these before `bash`:
 
 ```bash
 sudo AFTAB_USERNAME=admin AFTAB_PASSWORD='…' AFTAB_PORT=2053 AFTAB_PATH=/secret/ \
-  AFTAB_WG_PORT=51820 AFTAB_PUBLIC_HOST=vpn.example.com AFTAB_BRAND="Example VPN" \
+  AFTAB_PUBLIC_HOST=vpn.example.com AFTAB_BRAND="Example VPN" \
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/am1r1F/aftabWG/main/install.sh)"
 ```
 
@@ -155,7 +155,8 @@ sudo AFTAB_USERNAME=admin AFTAB_PASSWORD='…' AFTAB_PORT=2053 AFTAB_PATH=/secre
 | `AFTAB_ACCEPT_EULA=1`                                          | accept the [licence](EULA.md) without being asked (needed when nobody is typing)                  |
 | `AFTAB_USERNAME`, `AFTAB_PASSWORD`                             | admin sign-in (random if not given)                                                               |
 | `AFTAB_PORT`, `AFTAB_PATH`                                     | panel port and secret path (random if not given)                                                  |
-| `AFTAB_WG_PORT`                                                | UDP port of the default inbound                                                                   |
+| `AFTAB_WG_PORT`                                                | UDP port of the default inbound (else a free port from 40000–59999)                               |
+| `AFTAB_KIND=awg` / `wg`                                        | default inbound protocol (AmneziaWG unless set to `wg`; `AFTAB_SMALL=1` forces `wg`)              |
 | `AFTAB_NO_INBOUND=1`                                           | do not create the default inbound and its client                                                  |
 | `AFTAB_PUBLIC_HOST`                                            | address put in client configs (an IP or a domain)                                                 |
 | `AFTAB_BRAND`                                                  | your brand name in the panel and on share pages                                                   |
@@ -197,7 +198,7 @@ Or point `AFTAB_MIRROR` at an https:// mirror.
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **One command**              | Install in minutes. Nothing to configure, nothing compiled on your server.                                                                                    |
 | **Clients made easy**        | Pick the traffic and the days, then share a link or a QR code. Each person gets a page with their usage and the right config for their app.                   |
-| **Built for Iran**           | Run the panel abroad and add one-line bridges inside Iran. Every few minutes AFTAB tests each connection from Iran, so clients see which one works right now. |
+| **A bridge in Iran**        | Optional. Run the panel abroad and add one-line bridges inside Iran. Every few minutes AFTAB tests each connection from Iran, so clients see which one works right now. |
 | **No WireGuard fingerprint** | With AmneziaWG the traffic carries no WireGuard signature on the wire, next to the speed of kernel WireGuard.                                                 |
 | **Run a business**           | Plans and renewals, resellers with credit or traffic pools and their own branding, a Telegram shop with card receipts, crypto, trials and discount codes.     |
 | **Smart routing**            | Iranian sites skip the VPN. Rules by country, domain list or port. Exits with automatic failover, Cloudflare WARP, SOCKS5, Tor, Psiphon, or any WireGuard `.conf` as an exit. |

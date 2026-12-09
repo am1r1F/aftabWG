@@ -8,14 +8,14 @@
 
 ### پنل VPN شخصی شما. نصب با یک دستور، مدیریت همه‌چیز از مرورگر.
 
-WireGuard و AmneziaWG · سقف ترافیک و تاریخ پایان · کد QR و لینک اشتراک · ساخته‌شده برای ایران
+WireGuard و AmneziaWG · سقف ترافیک و تاریخ پایان · کد QR و لینک اشتراک · پل اختیاری در ایران
 
 [![Release](https://img.shields.io/github/v/release/am1r1F/aftabWG?label=release&color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Stars](https://img.shields.io/github/stars/am1r1F/aftabWG?color=d9541e)](https://github.com/am1r1F/aftabWG/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/am1r1F/aftabWG/total?color=d9541e)](https://github.com/am1r1F/aftabWG/releases)
 [![Free to use](https://img.shields.io/badge/license-free%20to%20use-d9541e)](EULA.md)
 
-**[وب‌سایت](https://wg.aftabsoft.ltd/)** · **[راهنما](https://wg.aftabsoft.ltd/manual/)** · **[پشتیبانی](https://t.me/aftabWG)** · **[نصب](#install)** · **[امکانات](#features)** · **[تازه‌ها](WHATSNEW.fa.md)** · **[API](https://wg.aftabsoft.ltd/manual/reference/api/)** · **[English](README.md)**
+**[راهنما](https://wg.aftabsoft.ltd/manual/)** · **[پشتیبانی](https://t.me/aftabWG)** · **[نصب](#install)** · **[امکانات](#features)** · **[تازه‌ها](WHATSNEW.fa.md)** · **[API](https://wg.aftabsoft.ltd/manual/reference/api/)** · **[English](README.md)**
 
 <br>
 
@@ -178,7 +178,7 @@ sudo AFTAB_RESTORE=/root/aftab.db \
 
 ```bash
 sudo AFTAB_USERNAME=admin AFTAB_PASSWORD='…' AFTAB_PORT=2053 AFTAB_PATH=/secret/ \
-  AFTAB_WG_PORT=51820 AFTAB_PUBLIC_HOST=vpn.example.com AFTAB_BRAND="Example VPN" \
+  AFTAB_PUBLIC_HOST=vpn.example.com AFTAB_BRAND="Example VPN" \
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/am1r1F/aftabWG/main/install.sh)"
 ```
 
@@ -189,7 +189,8 @@ sudo AFTAB_USERNAME=admin AFTAB_PASSWORD='…' AFTAB_PORT=2053 AFTAB_PATH=/secre
 | `AFTAB_ACCEPT_EULA=1`                                          | پذیرش [مجوز استفاده](EULA.md) بدون پرسیدن (وقتی کسی تایپ نمی‌کند لازم است)              |
 | `AFTAB_USERNAME`، `AFTAB_PASSWORD`                             | ورود مدیر (اگر ندهید تصادفی است)                                                        |
 | `AFTAB_PORT`، `AFTAB_PATH`                                     | پورت پنل و مسیر مخفی (اگر ندهید تصادفی است)                                             |
-| `AFTAB_WG_PORT`                                                | پورت UDP ورودی پیش‌فرض                                                                  |
+| `AFTAB_WG_PORT`                                                | پورت UDP ورودی پیش‌فرض (وگرنه پورت آزاد ۴۰۰۰۰–۵۹۹۹۹)                                   |
+| `AFTAB_KIND=awg` / `wg`                                        | پروتکل ورودی پیش‌فرض (مگر `wg`، AmneziaWG؛ `AFTAB_SMALL=1` هم `wg` می‌گذارد)             |
 | `AFTAB_NO_INBOUND=1`                                           | ورودی پیش‌فرض (و کاربر آن) ساخته نشود                                                  |
 | `AFTAB_PUBLIC_HOST`                                            | آدرسی که در کانفیگ کاربران می‌آید (IP یا دامنه)                                       |
 | `AFTAB_BRAND`                                                  | نام برند شما در پنل و صفحه‌های اشتراک                                                   |
@@ -237,7 +238,7 @@ sudo AFTAB_SOURCE=/root/aftab-X.Y.Z-linux-amd64.tar.gz bash install.sh
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **یک دستور**                 | نصب در چند دقیقه. چیزی برای تنظیم نیست و چیزی روی سرور شما کامپایل نمی‌شود.                                                                                                         |
 | **کاربران ساده**           | حجم و تعداد روز را انتخاب کنید، بعد لینک یا کد QR را بدهید. هر نفر صفحه‌ای دارد با مصرفش و کانفیگ درست اپ خودش.                                                                     |
-| **ساخته‌شده برای ایران**     | پنل را خارج از ایران اجرا کنید و پل‌های یک‌دستوری داخل ایران اضافه کنید. آفتاب هر چند دقیقه هر اتصال را از داخل ایران آزمایش می‌کند، تا کاربران ببینند همین الان کدام کار می‌کند. |
+| **پل اختیاری در ایران**      | اختیاری. پنل را خارج از ایران اجرا کنید و پل‌های یک‌دستوری داخل ایران اضافه کنید. آفتاب هر چند دقیقه هر اتصال را از داخل ایران آزمایش می‌کند، تا کاربران ببینند همین الان کدام کار می‌کند. |
 | **بدون اثر انگشت WireGuard** | با AmneziaWG ترافیک روی شبکه امضای WireGuard ندارد، در کنار سرعت WireGuard هستهٔ لینوکس.                                                                                            |
 | **یک کسب‌وکار در یک پنل**    | بسته‌ها و تمدید، نماینده‌ها با اعتبار یا سهمیهٔ ترافیک و برند خودشان، فروشگاه تلگرامی با رسید کارت‌به‌کارت، کریپتو، اشتراک آزمایشی و کد تخفیف.                                      |
 | **مسیریابی هوشمند**          | سایت‌های ایرانی از VPN عبور نمی‌کنند. قانون بر اساس کشور، فهرست دامنه یا پورت. خروجی‌ها با جایگزینی خودکار، Cloudflare WARP، SOCKS5، Tor، Psiphon، یا هر فایل `.conf` وایرگارد به‌عنوان خروجی. |

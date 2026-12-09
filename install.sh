@@ -13,7 +13,8 @@
 #   AFTAB_ACCEPT_EULA=1               accept the licence without being asked (unattended installs)
 #   AFTAB_USERNAME / AFTAB_PASSWORD   owner's credentials (random if unset)
 #   AFTAB_PORT / AFTAB_PATH           panel port and secret path (random if unset)
-#   AFTAB_WG_PORT                     UDP port of the default inbound (51820)
+#   AFTAB_WG_PORT                     UDP port of the default inbound (else a free port in 40000–59999)
+#   AFTAB_KIND=awg|wg                 default inbound protocol (AmneziaWG unless set to wg)
 #   AFTAB_PUBLIC_HOST                 address clients connect to (detected)
 #   AFTAB_NO_INBOUND=1                no default inbound (and no default client in it)
 #   AFTAB_BRAND="My VPN"              name in the panel and on subscription pages
@@ -25,12 +26,13 @@
 #   AFTAB_RESTORE_URL=https://…       the same, downloaded first (cloud-init on the new server; https only)
 #   AFTAB_RESTORE_LOSE_SECRETS=1      restore a copy of aftab.db made by hand all the same, its secrets no key here opens given up
 # HTTPS (asked when none is set): AFTAB_DOMAIN=vpn.example.com | AFTAB_SSL=ip|domain|none, AFTAB_SSL_EMAIL
+#   AFTAB_SSL_ENDPOINT=yes            with a domain cert, also put the domain in client configs (aftab ssl --endpoint)
 # Source: AFTAB_SOURCE=/path/aftab-X.Y.Z-linux-ARCH.tar.gz (offline: with SHA256SUMS and SHA256SUMS.minisig
 #         next to it), AFTAB_REPO=owner/repo, AFTAB_MIRROR=https://your-mirror/ (prefix for github.com URLs)
 set -euo pipefail
 
 # The release keys this installer trusts (minisign public keys; written by build/release.sh).
-KEYS="RWT0fwnnC815WqFPLphuHOGPA18DEdgV6fcJRXzMSYcCNSkBQK69kfg+"
+KEYS="RWT0fwnnC815WqFPLphuHOGPA18DEdgV6fcJRXzMSYcCNSkBQK69kfg+,RWSjx8rHds/5ygnIS6/tAl2Ciq2M11kDm++ZvNJ7Dja/qLUwxGviCCKl"
 DEFAULT_REPO="am1r1F/aftabWG"  # the public repository (written by build/release.sh)
 REF="${1:-${AFTAB_VERSION:-latest}}"
 DATA=/etc/aftab
@@ -527,6 +529,7 @@ main() {
     fi
     local lose=()
     [[ "${AFTAB_RESTORE_LOSE_SECRETS:-}" == 1 ]] && lose=(--lose-secrets)
+    # stdout is the "Restored from" line. The dial address, bridges and missing programs are on stderr, which this keeps.
     "$BIN" restore ${lose[@]+"${lose[@]}"} "$tmp" >/dev/null || { rm -f "$tmp" "$fetched"; die "the backup could not be restored (above). A copy of aftab.db made by hand, whose secrets no key here opens: run this installer again with AFTAB_RESTORE_LOSE_SECRETS=1 to give them up"; }
     rm -f "$tmp" "$fetched"
     local k f
@@ -548,10 +551,26 @@ main() {
     [[ -n "${AFTAB_PORT:-}" ]] && args+=(--port "$AFTAB_PORT")
     [[ -n "${AFTAB_PATH:-}" ]] && args+=(--path "$AFTAB_PATH")
     [[ -n "${AFTAB_WG_PORT:-}" ]] && args+=(--wg-port "$AFTAB_WG_PORT")
+    # Small VPS skips AmneziaWG tools: default the inbound to plain WireGuard unless the owner set AFTAB_KIND.
+    if [[ -n "${AFTAB_KIND:-}" ]]; then
+      args+=(--kind "$AFTAB_KIND")
+    elif [[ -n "${AFTAB_SMALL:-}" ]]; then
+      args+=(--kind wg)
+    fi
     [[ -n "${AFTAB_PUBLIC_HOST:-}" ]] && args+=(--public-host "$AFTAB_PUBLIC_HOST")
     [[ -z "${AFTAB_PUBLIC_HOST:-}" && -n "${AFTAB_DOMAIN:-}" ]] && args+=(--public-host "$AFTAB_DOMAIN")
     [[ -n "${AFTAB_NO_INBOUND:-}" ]] && args+=(--no-inbound)
     [[ -n "${AFTAB_BRAND:-}" ]] && args+=(--brand "$AFTAB_BRAND")
+    # Default inbound is AmneziaWG: install its tools before init so the first apply is not dead.
+    # Fall back to plain WireGuard only when AmneziaWG tools are still missing (Tor/component
+    # failures must not abandon AWG if the tools themselves installed).
+    if [[ "${AFTAB_SMALL:-}" != 1 ]]; then
+      "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
+      if [[ -z "${AFTAB_KIND:-}" ]] && ! grep -q 'amneziawg:.*tools=true' < <("$BIN" extras status 2>/dev/null); then
+        yellow "AmneziaWG tools are not present; default inbound will be plain WireGuard"
+        args+=(--kind wg)
+      fi
+    fi
     first_run="$("$BIN" init ${args[@]+"${args[@]}"})" || die "initialisation failed"
     [[ -n "$country" ]] && "$BIN" set server_country "$country" >/dev/null 2>&1 || true
   fi
@@ -584,12 +603,23 @@ main() {
   fi
   if [[ "${AFTAB_SMALL:-}" == 1 ]]; then
     info "AFTAB_SMALL=1: skipped Tor, AmneziaWG and pinned components (install later with: aftab extras install)"
-  else
+  elif (( restored )) || (( ! fresh )); then
+    # Fresh restore (new host) and updates: tools were not installed before init; refresh, then apply.
     "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
     "$BIN" apply >/dev/null 2>&1 || true
+  else
+    # Fresh init: extras already ran before init; apply once so the default AmneziaWG inbound is live.
+    if ! "$BIN" apply >/dev/null 2>&1; then
+      yellow "Network apply after install did not finish cleanly; check: aftab apply && aftab awg status"
+    fi
   fi
   if (( fresh )) && [[ "$SVC" != none && -z "$inst_web_cert" ]]; then
-    "$BIN" ssl setup || yellow "HTTPS was not set up; the panel runs over HTTP. Add it any time with: aftab ssl"
+    # AFTAB_SSL_ENDPOINT=yes: put the domain in client configs when a domain cert is issued (aftab ssl --endpoint).
+    if [[ "${AFTAB_SSL_ENDPOINT:-}" == [Yy]* || "${AFTAB_SSL_ENDPOINT:-}" == 1 ]]; then
+      "$BIN" ssl setup --endpoint || yellow "HTTPS was not set up; the panel runs over HTTP. Add it any time with: aftab ssl"
+    else
+      "$BIN" ssl setup || yellow "HTTPS was not set up; the panel runs over HTTP. Add it any time with: aftab ssl"
+    fi
   fi
 
   echo
@@ -598,8 +628,14 @@ main() {
     echo
     "$BIN" info | sed '/^$/d'
     if (( restored )); then
-      yellow "Sign in with the old server's admin username and password. Clients keep their configs when they"
-      yellow "reach this server at the same address: point the domain in their configs here (or set AFTAB_PUBLIC_HOST)."
+      yellow "Sign in with the old server's admin username and password."
+      host=$("$BIN" get public_host 2>/dev/null || true)
+      if [[ -n "$host" ]]; then
+        yellow "Clients dial ${host} (public_host). Point their domain here, or if this machine is not that address: aftab set public_host ADDRESS"
+        yellow "When the address changes, they import their link again. Then confirm one handshake."
+      else
+        yellow "public_host is not set. Clients have nowhere to connect until: aftab set public_host ADDRESS"
+      fi
     elif [[ -z "${AFTAB_RESULT:-}" ]]; then
       printf '%s\n' "$first_run" | grep 'Password' || true
       echo

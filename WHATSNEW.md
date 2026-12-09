@@ -1,5 +1,14 @@
 # What's new in AFTAB
 
+## 1.0.4 — 2026-12-09
+
+Improvements and fixes.
+
+- Improvements in the UI of modals
+- The subscription page is easier for clients
+- Fixes for bugs in routing
+- Enhancements in the installation flow
+
 ## 1.0.3 — 2026-12-04
 
 Bug fixes and improvements.
