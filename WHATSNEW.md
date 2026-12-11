@@ -1,5 +1,14 @@
 # What's new in AFTAB
 
+## 1.0.5 — 2026-12-11
+
+Improvements and fixes.
+
+- Improvements on the subscription page
+- Fixes for restore
+- Enhancements in installation
+- Clearer loading and manual pages
+
 ## 1.0.4 — 2026-12-09
 
 Improvements and fixes.

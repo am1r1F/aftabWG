@@ -74,16 +74,65 @@ case "$OS_ID" in
      fi ;;
 esac
 
+# apt_once runs one apt command. Callers share /run/aftab-apt.lock, so a second apt waits.
+# A held lists lock is retried quietly. Apt exits 0 when an index could not be downloaded;
+# that warning is retried twice, then printed once. A real error is printed once.
+# Keep this function identical in internal/netplane/awg-setup.sh and internal/proxies/tor.go.
+apt_once() {
+  local lock=${AFTAB_APT_LOCK:-/run/aftab-apt.lock}
+  local wait=${AFTAB_APT_WAIT:-300}
+  local pause=${AFTAB_APT_PAUSE:-5}
+  local tries=${AFTAB_APT_TRIES:-60}
+  local dir i out rc=0
+  dir=$(dirname "$lock")
+  mkdir -p "$dir"
+  exec {aptfd}>"$lock" || return 1
+  if ! flock -w "$wait" "$aptfd"; then
+    echo "apt is still busy" >&2
+    exec {aptfd}>&-
+    return 1
+  fi
+  for ((i = 1; i <= tries; i++)); do
+    out=$("$@" 2>&1) && rc=0 || rc=$?
+    # apt-get update exits 0 even when every index failed (a DNS or mirror blip).
+    if [[ "$rc" -eq 0 && "$out" != *"Failed to fetch"* && "$out" != *"Some index files failed"* ]]; then
+      exec {aptfd}>&-
+      return 0
+    fi
+    if [[ "$rc" -eq 0 ]]; then
+      rc=100
+    fi
+    if [[ "$out" == *"Could not get lock"* ]]; then
+      sleep "$pause"
+      continue
+    fi
+    if [[ "$out" == *"Failed to fetch"* || "$out" == *"Some index files failed"* ]]; then
+      if [[ "$i" -lt 3 ]]; then
+        sleep "$pause"
+        continue
+      fi
+    fi
+    if [[ "${AFTAB_APT_QUIET:-}" != 1 && -n "$out" ]]; then
+      printf '%s\n' "$out" | grep -v -E 'REMAKE_INITRD|needrestart|Pending kernel upgrade|No containers need to be restarted|Services to be restarted' >&2 || true
+    fi
+    exec {aptfd}>&-
+    return "$rc"
+  done
+  echo "the apt lists lock did not clear" >&2
+  exec {aptfd}>&-
+  return 1
+}
+
 install_packages() {
-  info "Installing dependencies"
+  info "Prerequisites"
   # openssl: checking the release signature (Ed25519 and BLAKE2b, OpenSSL 3).
   if command -v apt-get >/dev/null; then
     export DEBIAN_FRONTEND=noninteractive
+    export NEEDRESTART_SUSPEND=1
     local apt=(apt-get -o DPkg::Lock::Timeout=300 -o Acquire::Retries=3)
-    "${apt[@]}" update -qq || yellow "apt-get update reported errors; continuing with the existing package lists"
+    apt_once "${apt[@]}" update -qq || yellow "apt-get update reported errors; continuing with the existing package lists"
     local pkgs=(wireguard-tools nftables iproute2 curl ca-certificates openssl iputils-ping tar procps)
-    "${apt[@]}" install -y -qq --no-install-recommends "${pkgs[@]}" >/dev/null \
-      || "${apt[@]}" install -y --no-install-recommends "${pkgs[@]}" || die "could not install: ${pkgs[*]}"
+    apt_once "${apt[@]}" install -y -qq --no-install-recommends "${pkgs[@]}" || die "could not install: ${pkgs[*]}"
   elif command -v dnf >/dev/null; then
     local pkgs=(wireguard-tools nftables iproute openssl iputils tar procps-ng)
     command -v curl >/dev/null || pkgs+=(curl)  # curl-minimal (preinstalled) conflicts with the curl package
@@ -108,16 +157,14 @@ check_requirements() {
   ip link del aftab-probe 2>/dev/null || true
 }
 
-# The licence: shown and accepted once, at the first install.
+# The licence, before anything is installed. One sentence and the link. AFTAB_ACCEPT_EULA=1 (or a previous
+# accept) skips the question. Anything other than "yes" stops, with nothing installed. A run with no
+# terminal cannot answer, so it stops too.
 accept_eula() {
-  local file="$1"
   [[ "${AFTAB_ACCEPT_EULA:-}" == 1 || -f "$DATA/.eula-accepted" ]] && return 0
-  [[ -t 0 ]] || die "accept the licence first: AFTAB_ACCEPT_EULA=1 (read it: ${file##*/} in the release, or https://github.com/${REPO}/blob/main/EULA.md)"
-  echo
-  sed -n '1,60p' "$file"
-  echo
+  [[ -t 0 ]] || die "accept the licence first: AFTAB_ACCEPT_EULA=1 (read it: https://github.com/${REPO}/blob/main/EULA.md)"
   local ans=""
-  read -rp "Do you accept this licence? Type yes to continue: " ans || true
+  read -rp "A licence applies. Read it at https://github.com/${REPO}/blob/main/EULA.md and type yes to continue: " ans || true
   [[ "$ans" == yes ]] || die "the licence was not accepted; nothing was installed"
 }
 
@@ -474,10 +521,11 @@ iran_notice() {
 main() {
   local fresh=1 first_run="" country="" SVC
   [[ -f "$DATA/aftab.db" ]] && fresh=0
+  # Before packages, so a refusal leaves the machine untouched.
+  (( fresh )) && accept_eula
   if (( fresh )); then
     country=$(detect_country || true)
     [[ "$country" == IR ]] && iran_notice
-    info "Installing AFTAB"
   else
     info "Updating AFTAB (settings and clients are kept)"
   fi
@@ -489,7 +537,6 @@ main() {
   trap 'rm -rf "$STAGE"; give_back' EXIT
   fetch_release "$STAGE"
   [[ -x "$STAGE/aftab" && -f "$STAGE/VERSION" ]] || die "the archive does not contain AFTAB"
-  (( fresh )) && accept_eula "$STAGE/EULA.md"
   mkdir -p "$DATA" && chmod 700 "$DATA"
   take_data  # an unprivileged panel's data directory is root's for the rest of the installer's work in it
 
@@ -565,7 +612,7 @@ main() {
     # Fall back to plain WireGuard only when AmneziaWG tools are still missing (Tor/component
     # failures must not abandon AWG if the tools themselves installed).
     if [[ "${AFTAB_SMALL:-}" != 1 ]]; then
-      "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
+      AFTAB_LOG_LEVEL=warn "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
       if [[ -z "${AFTAB_KIND:-}" ]] && ! grep -q 'amneziawg:.*tools=true' < <("$BIN" extras status 2>/dev/null); then
         yellow "AmneziaWG tools are not present; default inbound will be plain WireGuard"
         args+=(--kind wg)
@@ -583,6 +630,12 @@ main() {
   [[ "$SVC" == systemd ]] || TOOK=0  # without systemd the panel runs as root (aftab serve, by hand): the data directory stays root's
   [[ "$SVC" == systemd ]] && install_units
   [[ "$SVC" == systemd ]] && give_data
+  # A restored backup may need AmneziaWG before the panel's first apply. Fresh init already
+  # installed the tools. An update refreshes them after the new program is up.
+  if (( restored )) && [[ "${AFTAB_SMALL:-}" != 1 ]]; then
+    AFTAB_LOG_LEVEL=warn "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
+  fi
+  (( fresh )) && info "Panel"
   if ! start_services "$SVC" || ! panel_healthy "$SVC"; then
     # The new version did not become healthy: back to the previous one (an update), or stop here (a first install).
     if (( update )) && [[ -x "$BIN.previous" ]]; then
@@ -603,9 +656,13 @@ main() {
   fi
   if [[ "${AFTAB_SMALL:-}" == 1 ]]; then
     info "AFTAB_SMALL=1: skipped Tor, AmneziaWG and pinned components (install later with: aftab extras install)"
-  elif (( restored )) || (( ! fresh )); then
-    # Fresh restore (new host) and updates: tools were not installed before init; refresh, then apply.
-    "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
+  elif (( restored )); then
+    info "Applying the restored network"
+    if ! "$BIN" apply >/dev/null 2>&1; then
+      yellow "Network apply after install did not finish cleanly; check: aftab apply && aftab awg status"
+    fi
+  elif (( ! fresh )); then
+    AFTAB_LOG_LEVEL=warn "$BIN" extras install || yellow "Some extras were not installed; try again later with: aftab extras install"
     "$BIN" apply >/dev/null 2>&1 || true
   else
     # Fresh init: extras already ran before init; apply once so the default AmneziaWG inbound is live.
@@ -614,6 +671,7 @@ main() {
     fi
   fi
   if (( fresh )) && [[ "$SVC" != none && -z "$inst_web_cert" ]]; then
+    info "HTTPS"
     # AFTAB_SSL_ENDPOINT=yes: put the domain in client configs when a domain cert is issued (aftab ssl --endpoint).
     if [[ "${AFTAB_SSL_ENDPOINT:-}" == [Yy]* || "${AFTAB_SSL_ENDPOINT:-}" == 1 ]]; then
       "$BIN" ssl setup --endpoint || yellow "HTTPS was not set up; the panel runs over HTTP. Add it any time with: aftab ssl"
