@@ -1,0 +1,15 @@
+# The built site sits at the host root, and every page asks for /manual/. Serve that prefix from the root.
+# Do not redirect /manual/ to /: the pages would ask for files that then 404.
+/manual/index.html   /index.html   200
+/manual/             /index.html   200
+/manual              /index.html   200
+/manual/*            /:splat       200
+# The old storefront paths, on the same host.
+/resellers/          /manual/      302
+/resellers           /manual/      302
+/en/resellers/       /manual/en/   302
+/en/resellers        /manual/en/   302
+/en/*                /manual/en/:splat  302
+/en/                 /manual/en/   302
+/en                  /manual/en/   302
+/                    /manual/      302
