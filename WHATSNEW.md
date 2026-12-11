@@ -1,5 +1,9 @@
 # What's new in AFTAB
 
+## 1.0.6 — 2026-12-11
+
+Bug fixes and improvements to the update.
+
 ## 1.0.5 — 2026-12-11
 
 Improvements and fixes.

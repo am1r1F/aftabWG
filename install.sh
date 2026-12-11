@@ -295,13 +295,20 @@ unprivileged_host() {
 }
 
 # Every certificate and key the settings name must be readable by aftab-panel, which serves them. Called only while the data directory is root's
-# (take_data, or a first install). A path is the panel's to write: the fix shows each one quoted (pasted, it can only ever name that file),
-# names the setting, and offers clearing it, since a compromised panel could name another service's key to have it handed over.
+# (take_data, or a first install). A path that resolves inside that directory is the panel's own file: the update makes the directory root's and
+# then gives it back, so the panel can read it again. A path that resolves outside is the panel's to be given: the fix shows each one quoted
+# (pasted, it can only ever name that file), names the setting, and offers clearing it, since a compromised panel could name another service's key
+# to have it handed over. /etc/aftab-test is not inside /etc/aftab, and neither is a path written as /etc/aftab/../….
 certs_readable() {
-  local k f names="" files="" clear=""
+  local k f names="" files="" clear="" real data
+  data=$(readlink -f "$DATA" 2>/dev/null || true)
   for k in web_cert_file web_key_file sub_cert_file sub_key_file; do
     f=$("$BIN" get "$k" 2>/dev/null || true)
     [[ -n "$f" && -e "$f" ]] || continue
+    real=$(readlink -f -- "$f" 2>/dev/null || true)
+    if [[ -n "$data" && -n "$real" && ( "$real" == "$data" || "$real" == "$data"/* ) ]]; then
+      continue
+    fi
     setpriv --reuid=aftab-panel --regid=aftab-panel --clear-groups test -r "$f" && continue
     f=$(printf '%q' "$f")
     names+="${names:+, }$k ($f)" files+="${files:+ }$f" clear+="${clear:+ && }sudo aftab set $k ''"
