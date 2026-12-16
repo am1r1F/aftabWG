@@ -1,47 +1,92 @@
 # What's new in AFTAB
 
+## 1.1.4 — 2026-12-16
+
+The Persian panel now uses one name for the subscription page.
+
+### Enhancements and improvements
+
+- Look for «اشتراک» in the setup checklist, Settings and announcements
+- The subscription page lists checksums for FlClash 0.9.6 and Clash Verge 2.6.0
+
+## 1.1.3 — 2026-12-16
+
+A speed test can finish, and the menu keeps a command's output apart from the next menu.
+
+### Bugs fixed
+
+- The speed test finishes against Cloudflare's download
+
+### Enhancements and improvements
+
+- The aftab menu draws a line between a choice's output and the next menu
+- What's new shows each version's sections
+
 ## 1.1.2 — 2026-12-16
 
-Improvements and fixes.
+Accounts, restore, and backups.
+
+### Bugs fixed
 
 - An account only sees the clients and the network it was given
 - A failed restore puts the previous database back
-- A restore names clients and accounts the file does not have
-- Backups kept on the server are sealed when encryption is on
-- The database file is as secret as the secrets key
 - A failed check refuses to delete an exit or a server that may still be in use
 - The beta channel shows the changes in that version
 
+### Enhancements and improvements
+
+- A restore names clients and accounts the file does not have
+- Backups kept on the server are sealed when encryption is on
+- The database file is as secret as the secrets key
+
 ## 1.1.1 — 2026-12-15
 
-Improvements and fixes.
+Docker, the shop, and the command.
+
+### New features
+
+- Docker is a second way to install
+
+### Enhancements and improvements
 
 - Shop settings are on the Settings page
-- Docker is a second way to install
 - The aftab command says what each command will do
 - A panel update fetches the programs it needs
 
 ## 1.1.0 — 2026-12-15
 
-Improvements and fixes. Versions before 1.1.0 are deprecated.
+Versions before 1.1.0 are deprecated.
 
-- Improvements on the subscription page
-- Fixes for restore
-- Enhancements in installation
-- Clearer loading and manual pages
-- Bug fixes and improvements to the update
+### New features
+
 - Scanning a QR code in AmneziaVPN imports the connection
-- A long split list still fits one code
 - The subscription page can measure speed
 - Sharing a client hands out their subscription link
 
+### Bugs fixed
+
+- Fixes for restore
+- Bug fixes and improvements to the update
+- A long split list still fits one code
+
+### Enhancements and improvements
+
+- Improvements on the subscription page
+- Enhancements in installation
+- Clearer loading and manual pages
+
 ## 1.0.4 — 2026-12-09
 
-Improvements and fixes.
+Modals, the subscription page, and install.
+
+### Bugs fixed
+
+- Fixes for bugs in routing
+
+### Enhancements and improvements
 
 - Improvements in the UI of modals
 - The subscription page is easier for clients
-- Fixes for bugs in routing
 - Enhancements in the installation flow
 
 ## 1.0.3 — 2026-12-04
