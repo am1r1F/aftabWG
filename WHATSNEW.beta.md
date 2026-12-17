@@ -1,5 +1,21 @@
 # What's new in AFTAB
 
+## 1.1.5 — 2026-12-17
+
+The subscription page makes it easier to copy a key and see when a download fails.
+
+### Bugs fixed
+
+- A disabled inbound no longer gives out its config file or QR code
+- If copying a key or downloading the ZIP fails, the page explains how to retry
+- An empty device name no longer takes a slot, and you can retry after a lost connection
+
+### Enhancements and improvements
+
+- On phones, QR codes open in a bottom sheet. Drag the handle down to close it
+- The Persian page labels direct and fleet connections in Persian
+- Today’s upload matches the chart legend, and paused connections appear as warnings
+
 ## 1.1.4 — 2026-12-16
 
 The Persian panel now uses one name for the subscription page.
