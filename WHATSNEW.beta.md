@@ -1,5 +1,22 @@
 # What's new in AFTAB
 
+## 1.1.6 — 2026-12-18
+
+Share and Details now show the same connections in the same order as the subscription page.
+
+### Bugs fixed
+
+- If copying fails, you can select the subscription link and copy it yourself
+- If the list of connections fails to load, press Retry in Share or Details
+- Settings shows newly available tabs as soon as you turn on selling and operator tools
+
+### Enhancements and improvements
+
+- Copy a key as text when it is too long for a QR code
+- Check which inbound is down and open it from the client’s connection check
+- Review your selection before deleting several clients
+- On phones, filters and Settings tabs wrap onto another line
+
 ## 1.1.5 — 2026-12-17
 
 The subscription page makes it easier to copy a key and see when a download fails.
