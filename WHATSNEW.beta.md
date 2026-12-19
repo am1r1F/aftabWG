@@ -1,5 +1,29 @@
 # What's new in AFTAB
 
+## 1.1.7 — 2026-12-19
+
+You can now download server tools from Settings and see how much credit a new client will use before you confirm.
+
+### New features
+
+- Download the tools for your server without updating the panel
+- Choose the shop currency and turn credit sales on or off separately
+
+### Bugs fixed
+
+- After a factory reset, new exits no longer inherit the health status of deleted exits
+- If the connection drops while you add a client, retry the same form without paying twice
+- New traffic history entries now count usage at the same rate as the client’s quota
+- The shop bot now uses the price in Plans for both purchases and renewals
+- Changing a listening port leaves firewall rules you added yourself in place
+
+### Enhancements and improvements
+
+- See the discounted price and remaining credit before adding a client
+- If a refresh fails, keep the current page open and retry just the part that failed
+- If your script uses `GET clients`, follow `more` and pass the last client ID as `before` to read beyond the newest 100 clients
+- Read CPU, memory and disk usage at a glance on Overview
+
 ## 1.1.6 — 2026-12-18
 
 Share and Details now show the same connections in the same order as the subscription page.
