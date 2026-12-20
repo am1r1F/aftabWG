@@ -36,6 +36,11 @@ KEYS="RWT0fwnnC815WqFPLphuHOGPA18DEdgV6fcJRXzMSYcCNSkBQK69kfg+,RWSjx8rHds/5ygnIS
 DEFAULT_REPO="am1r1F/aftabWG"  # the public repository (written by build/release.sh)
 REF="${1:-${AFTAB_VERSION:-latest}}"
 DATA=/etc/aftab
+# The image keeps the panel, including secrets.key, on the volume. The host installer
+# still uses /etc/aftab when AFTAB_DOCKER is unset.
+if [[ "${AFTAB_DOCKER:-}" == 1 && -n "${AFTAB_DATA_DIR:-}" ]]; then
+  DATA="$AFTAB_DATA_DIR"
+fi
 BIN=/usr/local/bin/aftab
 TOOK=0    # 1 while the data directory is root's for an update (take_data .. give_data)
 # $DATA belongs to the panel on an unprivileged install, and what it holds is the panel's to write, swapped for a link or a FIFO at any moment:
@@ -45,7 +50,7 @@ TOOK=0    # 1 while the data directory is root's for an update (take_data .. giv
 plain_setting() {  # $1: the file, $2: what its one line must look like
   local as=()
   [[ "$(stat -c %U "$DATA" 2>/dev/null)" == aftab-panel ]] && as=(setpriv --reuid=aftab-panel --regid=aftab-panel --clear-groups)
-  timeout 5 "${as[@]}" head -c 300 -- "$DATA/$1" 2>/dev/null | grep -m1 -E "$2" || true
+  grep -m1 -E "$2" < <(timeout 5 "${as[@]}" head -c 300 -- "$DATA/$1" 2>/dev/null) || true
 }
 REPO="${AFTAB_REPO:-$(plain_setting .repo '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$')}"
 REPO="${REPO:-$DEFAULT_REPO}"
@@ -60,19 +65,30 @@ die() { red "Error: $*" >&2; exit 1; }
 # A mirror only over HTTPS (D11): through a plain HTTP one anyone on the way could change what comes. A .mirror holding one is ignored above.
 [[ -z "$MIRROR" || "$MIRROR" == https://* ]] || die "AFTAB_MIRROR must be an https:// address: anyone on the way could change what a plain http one serves"
 
-[[ $(id -u) -eq 0 ]] || die "run as root: sudo bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install.sh)\""
-OS_ID="$( (. /etc/os-release 2>/dev/null && echo "${ID:-unknown}") || echo unknown)"
-OS_VER="$( (. /etc/os-release 2>/dev/null && echo "${VERSION_ID:-0}") || echo 0)"
-OS_LIKE="$( (. /etc/os-release 2>/dev/null && echo "${ID_LIKE:-}") || true)"
-case "$OS_ID" in
-  debian) [[ "${OS_VER%%.*}" -ge 12 ]] 2>/dev/null || die "Debian $OS_VER is too old. Use Debian 12+ or Ubuntu 22.04+." ;;
-  ubuntu) [[ "${OS_VER%%.*}" -ge 22 ]] 2>/dev/null || die "Ubuntu $OS_VER is too old. Use Ubuntu 22.04+ or Debian 12+." ;;
-  alpine) die "Alpine is not supported: AFTAB runs its services under systemd. Use Debian 12+, Ubuntu 22.04+, RHEL / Rocky / Alma / Oracle 9+ or Fedora." ;;
-  fedora) ;;
-  *) if [[ "$OS_ID" =~ ^(rhel|rocky|almalinux|centos|ol)$ || " $OS_LIKE " == *" rhel "* ]]; then
-       [[ "${OS_VER%%.*}" -ge 9 ]] 2>/dev/null || die "$OS_ID $OS_VER is too old. Use version 9 or newer."
-     fi ;;
-esac
+# The Docker image runs this release. Replacing the binary inside the container would report an update
+# that the next container from the same image would not be running. Nothing is written.
+docker_refuse() {
+  [[ "${AFTAB_DOCKER:-}" == 1 ]] || return 0
+  die "AFTAB is running from a Docker image. Updating is pulling the new image (ghcr.io/am1r1f/aftabwg) and starting a new container with the same volume (/var/lib/aftab). Nothing was installed."
+}
+
+# Root and the system, only when this file is the program (the image sources it for the signature and the licence).
+host_preflight() {
+  docker_refuse
+  [[ $(id -u) -eq 0 ]] || die "run as root: sudo bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install.sh)\""
+  OS_ID="$( (. /etc/os-release 2>/dev/null && echo "${ID:-unknown}") || echo unknown)"
+  OS_VER="$( (. /etc/os-release 2>/dev/null && echo "${VERSION_ID:-0}") || echo 0)"
+  OS_LIKE="$( (. /etc/os-release 2>/dev/null && echo "${ID_LIKE:-}") || true)"
+  case "$OS_ID" in
+    debian) [[ "${OS_VER%%.*}" -ge 12 ]] 2>/dev/null || die "Debian $OS_VER is too old. Use Debian 12+ or Ubuntu 22.04+." ;;
+    ubuntu) [[ "${OS_VER%%.*}" -ge 22 ]] 2>/dev/null || die "Ubuntu $OS_VER is too old. Use Ubuntu 22.04+ or Debian 12+." ;;
+    alpine) die "Alpine is not supported: AFTAB runs its services under systemd. Use Debian 12+, Ubuntu 22.04+, RHEL / Rocky / Alma / Oracle 9+ or Fedora." ;;
+    fedora) ;;
+    *) if [[ "$OS_ID" =~ ^(rhel|rocky|almalinux|centos|ol)$ || " $OS_LIKE " == *" rhel "* ]]; then
+         [[ "${OS_VER%%.*}" -ge 9 ]] 2>/dev/null || die "$OS_ID $OS_VER is too old. Use version 9 or newer."
+       fi ;;
+  esac
+}
 
 # apt_once runs one apt command. Callers share /run/aftab-apt.lock, so a second apt waits.
 # A held lists lock is retried quietly. Apt exits 0 when an index could not be downloaded;
@@ -527,6 +543,7 @@ iran_notice() {
 
 main() {
   local fresh=1 first_run="" country="" SVC
+  docker_refuse
   [[ -f "$DATA/aftab.db" ]] && fresh=0
   # Before packages, so a refusal leaves the machine untouched.
   (( fresh )) && accept_eula
@@ -575,7 +592,7 @@ main() {
     # keep their configs. Certificates are files of the old server: settings that name missing ones go.
     local src="$AFTAB_RESTORE" tmp="$DATA/.restore-$$.db"
     [[ -f "$src" ]] || die "AFTAB_RESTORE: there is no file $src"
-    if head -c 9 "$src" | grep -q "AFTAB-ENC"; then
+    if head -c 9 "$src" | grep "AFTAB-ENC" >/dev/null; then
       [[ -n "${AFTAB_RESTORE_PASSWORD:-}" ]] || die "$src is an encrypted backup: set AFTAB_RESTORE_PASSWORD (the admin password it was made with)"
       printf '%s\n' "$AFTAB_RESTORE_PASSWORD" | "$BIN" decrypt-backup "$src" "$tmp" >/dev/null || die "the backup could not be opened (the password?)"
     else
@@ -637,6 +654,12 @@ main() {
   [[ "$SVC" == systemd ]] || TOOK=0  # without systemd the panel runs as root (aftab serve, by hand): the data directory stays root's
   [[ "$SVC" == systemd ]] && install_units
   [[ "$SVC" == systemd ]] && give_data
+  # The new binary's pins. A file that already matches is not downloaded. The previous file stays
+  # until the new one is stored. This is before the panel starts, so the files are in place before
+  # the update is reported. A failure is named; the panel still starts on the previous file.
+  if (( update )) && [[ "${AFTAB_SMALL:-}" != 1 ]]; then
+    AFTAB_LOG_LEVEL=warn "$BIN" component sync || true
+  fi
   # A restored backup may need AmneziaWG before the panel's first apply. Fresh init already
   # installed the tools. An update refreshes them after the new program is up.
   if (( restored )) && [[ "${AFTAB_SMALL:-}" != 1 ]]; then
@@ -657,7 +680,7 @@ main() {
   [[ "$SVC" == none ]] && yellow "No service manager — start the panel yourself: $BIN serve"
   [[ "$SVC" == systemd ]] && info "The panel runs as the unprivileged user aftab-panel; the root helper (aftab-helper.service) does the few things that need root"
 
-  if command -v ufw >/dev/null && ufw status 2>/dev/null | grep -q "Status: active"; then
+  if command -v ufw >/dev/null && ufw status 2>/dev/null | grep "Status: active" >/dev/null; then
     [[ -n "$inst_web_port" ]] && ufw allow "$inst_web_port/tcp" >/dev/null || true
     [[ -n "$inst_sub_port" ]] && ufw allow "$inst_sub_port/tcp" >/dev/null || true
   fi
@@ -688,6 +711,10 @@ main() {
   fi
 
   echo
+  if [[ -s "$DATA/components/sync.txt" ]]; then
+    yellow "A component the new version requires was not stored:"
+    cat "$DATA/components/sync.txt"
+  fi
   green "AFTAB $("$BIN" version) is $([[ "$SVC" == none ]] && echo installed || echo running)."
   if (( fresh )); then
     echo
@@ -722,4 +749,7 @@ main() {
   echo "Manage from the shell with: aftab help"
 }
 
-main
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  host_preflight
+  main
+fi

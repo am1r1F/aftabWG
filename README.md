@@ -90,12 +90,13 @@ At the end the installer shows:
 ### 5. Open the panel and connect
 
 1. Open the panel address in your browser and sign in.
-2. Go to **Clients**. A client named `default` is already there (no limit, no end date). Open it and copy its link, or scan its QR code.
-3. Install the **WireGuard** app on your phone or computer, import the link or scan the code, and connect.
+2. In **Clients**, find `default` and choose **Copy subscription link**. On a phone, open **More actions** in that row first.
+3. Open the link on your device and install **AmneziaVPN** from the subscription page. The WireGuard app cannot open the default AmneziaWG config.
+4. Choose **Show QR code**. Tap the code to copy the key, paste it into AmneziaVPN and connect. If the code is on another screen, scan it with AmneziaVPN.
 
-The link opens a page that gives each app (WireGuard, AmneziaWG, sing-box, Clash / Mihomo, v2rayN…) its own config and shows the client's usage.
+The page shows usage and limits. **Download all configs** saves a ZIP with a file for each enabled way to connect.
 
-**Your provider has a firewall?** Open the ports the installer printed: the panel and share-link ports (TCP) and the VPN port (UDP). If the server itself runs ufw or firewalld, AFTAB opens its ports there for you. It only adds rules, never removes any.
+**Your provider has a firewall?** Open the ports the installer printed: the panel and share-link ports (TCP) and the VPN port (UDP). If the server itself runs ufw or firewalld, AFTAB opens its ports there for you. When a port changes, AFTAB removes only rules it added itself. Rules you added stay in place.
 
 ### HTTPS (the padlock)
 
@@ -114,6 +115,22 @@ If your domain points straight at the server (not through a CDN proxy), you can 
 ---
 
 ## Other ways to install
+
+### Docker
+
+The same signed release, beside the host installer. The server does not compile the image. A bad signature installs nothing.
+
+```bash
+sudo docker run -d --name aftab --restart unless-stopped \
+  --network host --pid host \
+  --cap-add NET_ADMIN --cap-add NET_RAW \
+  --device /dev/net/tun \
+  -v aftab:/var/lib/aftab \
+  -e AFTAB_ACCEPT_EULA=1 \
+  ghcr.io/am1r1f/aftabwg:1.1.1
+```
+
+`--network host` is required: the panel creates WireGuard interfaces on the machine. The volume `aftab` is the panel, including its secrets key. Updating is pulling a new image and starting a new container with that volume. Use an available image tag in place of the example `1.1.1`. If the image is unavailable, use the host installer on a fresh server. `docker logs aftab` shows the address and the password on the first start.
 
 ### Cloud-init (set up a new server by itself)
 
@@ -197,7 +214,7 @@ Or point `AFTAB_MIRROR` at an https:// mirror.
 |                              |                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **One command**              | Install in minutes. Nothing to configure, nothing compiled on your server.                                                                                    |
-| **Clients made easy**        | Pick the traffic and the days, then share a link or a QR code. Each person gets a page with their usage and the right config for their app.                   |
+| **Clients made easy**        | Pick the traffic and the days, then share a link or a QR code. Each person gets a page with usage, QR codes and config files.                   |
 | **A bridge in Iran**        | Optional. Run the panel abroad and add one-line bridges inside Iran. Every few minutes AFTAB tests each connection from Iran, so clients see which one works right now. |
 | **No WireGuard fingerprint** | With AmneziaWG the traffic carries no WireGuard signature on the wire, next to the speed of kernel WireGuard.                                                 |
 | **Run a business**           | Plans and renewals, resellers with credit or traffic pools and their own branding, a Telegram shop with card receipts, crypto, trials and discount codes.     |
@@ -233,7 +250,7 @@ sudo aftab backup         # save your data to a dated file
 sudo aftab uninstall      # remove AFTAB (asks first, can keep your data)
 ```
 
-**Updating:** use **Settings → Updates** in the panel, or `sudo aftab update`. Both check the release's signature, keep the previous version and a copy of your data for 7 days, and go back by themselves if the new version does not answer within a minute. Only the panel restarts, so VPN connections stay up.
+**Updating:** use **Settings → Updates** in the panel, or `sudo aftab update`. Both check the release's signature, keep the previous version and a copy of your data for 7 days, and go back by themselves if the new version does not answer within a minute. Only the panel restarts, so VPN connections stay up. An update also fetches the programs the new panel needs, and keeps the previous file until the new one is stored.
 
 ---
 
