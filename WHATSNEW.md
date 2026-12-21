@@ -1,5 +1,24 @@
 # What's new in AFTAB
 
+## 1.2.1 — 2026-12-21
+
+You can now preview a plan, choose connections and set limits before creating a client.
+
+### New features
+
+- Use Create another to keep the same plan and inbounds for a new client
+- Open a private HTTPS site through an imported WireGuard exit even when its DNS server does not answer
+
+### Bugs fixed
+
+- If a split tunnel connects but websites do not load, download and reimport your WireGuard or AmneziaWG profiles after updating
+- If the one-line installer stopped with a `BASH_SOURCE` error, run it again without removing your installation
+
+### Enhancements and improvements
+
+- Search inbounds by name, protocol or port and keep your choices if a client name is taken
+- Switches stay beside their labels, even on phones
+
 ## 1.2.0 — 2026-12-20
 
 You can now see the price after discounts and how much credit you’ll have left before adding a client.

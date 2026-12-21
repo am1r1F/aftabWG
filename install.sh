@@ -749,7 +749,8 @@ main() {
   echo "Manage from the shell with: aftab help"
 }
 
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+# bash -c has no source file. Only skip installation when another script sources this file.
+if [[ "${BASH_SOURCE[0]:-$0}" == "$0" ]]; then
   host_preflight
   main
 fi
